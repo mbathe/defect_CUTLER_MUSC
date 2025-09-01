@@ -1,0 +1,7 @@
+ftfy
+opencv-python
+openpyxl
+scikit-image
+scikit-learn
+timm
+tqdm
