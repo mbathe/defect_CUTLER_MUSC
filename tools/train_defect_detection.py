@@ -51,7 +51,7 @@ def setup_config(output_dir, config_file=None, use_gpu=True):
         cfg.MODEL.DEVICE = "cuda"
         cfg.SOLVER.IMS_PER_BATCH = 4  # Plus d'images par batch avec GPU
         cfg.SOLVER.BASE_LR = 0.001    # Learning rate plus élevé avec GPU
-        print(f"🚀 Utilisation du GPU: {torch.cuda.get_device_name(0)}")
+        print(f" Utilisation du GPU: {torch.cuda.get_device_name(0)}")
         print(f"   VRAM disponible: {torch.cuda.get_device_properties(0).total_memory / 1e9:.1f} GB")
     else:
         cfg.MODEL.DEVICE = "cpu"
@@ -60,7 +60,7 @@ def setup_config(output_dir, config_file=None, use_gpu=True):
         print("💻 Utilisation du CPU (GPU non disponible ou désactivé)")
     
     # Paramètres d'entraînement
-    cfg.SOLVER.MAX_ITER = 5000 if use_gpu and torch.cuda.is_available() else 300
+    cfg.SOLVER.MAX_ITER = 500 if use_gpu and torch.cuda.is_available() else 300
     cfg.SOLVER.STEPS = (700, 900) if use_gpu and torch.cuda.is_available() else (210, 250)
     cfg.SOLVER.WARMUP_ITERS = 200 if use_gpu and torch.cuda.is_available() else 100
     cfg.OUTPUT_DIR = output_dir
